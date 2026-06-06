@@ -1,0 +1,11 @@
+/target
+/fuzz/target
+/fuzz/corpus
+/fuzz/artifacts
+/fuzz/coverage
+Cargo.lock
+# Admitted upstream bundle + compiled oracle harnesses: pinned by sha256 in
+# reports/admission, re-fetchable from data.iana.org, never vendored.
+/lab/admit/
+/lab/oracle/strftime_harness
+/lab/oracle/combined_harness

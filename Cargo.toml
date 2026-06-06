@@ -1,0 +1,29 @@
+[package]
+name = "strftime-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Rust port of upstream tzcode strftime.c formatting semantics (C/C.UTF-8 locale)"
+license = "BSD-3-Clause"
+repository = "https://github.com/infinityabundance/strftime-rs"
+homepage = "https://github.com/infinityabundance/strftime-rs"
+authors = ["infinityabundance"]
+keywords = ["tzdb", "strftime", "time", "tzcode", "formatting"]
+categories = ["date-and-time"]
+readme = "README.md"
+exclude = ["lab/", "reports/", "fuzz/", "tests/fixtures/oracle/", ".gitignore", "STATUS.md"]
+
+[lib]
+name = "strftime"
+path = "src/lib.rs"
+
+[features]
+fuzzing = []
+
+# No runtime dependencies: a self-contained port of strftime.c's C-locale core.
+
+[profile.release]
+overflow-checks = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
